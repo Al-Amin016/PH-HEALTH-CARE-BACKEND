@@ -1,0 +1,32 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Specialty {
+  id          String  @id @default(uuid(7))
+  name        String  @unique
+  title       String  @db.VarChar(50)
+  description String?
+  icon        String? @db.VarChar(255)
+
+  isDeletedAt Boolean   @default(false)
+  deletedAt   DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([isDeletedAt], name: "idx_specialty_is_deleted_at")
+  @@index([title], name: "idx_specialty_title")
+  @@map("specialties")
+}
